@@ -9,6 +9,7 @@ row counts and basic checks.
 """
 
 import re
+import argparse
 from pathlib import Path
 
 from db import connect
@@ -50,9 +51,14 @@ FROM stg_prescriber_drug;
 
 
 def main() -> None:
-    files = sorted(RAW.glob("partd_*_*.csv"))
+    parser = argparse.ArgumentParser(description="Load Part D CSVs into Postgres")
+    parser.add_argument("--raw-dir", type=Path, default=RAW,
+                        help="folder with partd_<STATE>_<YEAR>.csv files (default: data/raw)")
+    args = parser.parse_args()
+
+    files = sorted(args.raw_dir.glob("partd_*_*.csv"))
     if not files:
-        raise SystemExit("No files in data/raw. Run scripts/download_partd.py first.")
+        raise SystemExit(f"No files in {args.raw_dir}. Run scripts/download_partd.py first.")
 
     conn = connect()
     with conn, conn.cursor() as cur:
