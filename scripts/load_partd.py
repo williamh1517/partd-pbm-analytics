@@ -8,7 +8,8 @@ cast into the typed prescriber_drug table with its data year, then print
 row counts and basic checks.
 """
 
-import re, argparse
+import re
+import argparse
 from pathlib import Path
 
 from db import connect
